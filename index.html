@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Date Invitation &#128150;</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+  <div class="background-hearts" aria-hidden="true"></div>
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+    <span class="sparkle sparkle-1">+</span>
+    <span class="sparkle sparkle-2">+</span>
+    <span class="sparkle sparkle-3">+</span>
+  </div>
+  <div class="yay-overlay" id="yayOverlay" aria-hidden="true">
+    <div class="yay-card">
+      <div class="yay-burst">&#128150;</div>
+      <h2>Yayyyyyy!!!</h2>
+      <p>Best answer ever.</p>
+    </div>
+  </div>
+  <button class="music-toggle" id="musicToggle" type="button" aria-label="Toggle background music" hidden>
+    <span class="music-icon">♪</span>
+    <span class="music-text">Play music</span>
+  </button>
+  <audio id="bgMusic" src="blue.mp3" loop preload="auto"></audio>
+
+  <header>
+    <div class="step active"><span>01</span> Ask Out</div>
+    <div class="line"></div>
+    <div class="step"><span>02</span> Time</div>
+    <div class="line"></div>
+    <div class="step"><span>03</span> Food</div>
+    <div class="line"></div>
+    <div class="step"><span>04</span> Confirm</div>
+  </header>
+
+  <main>
+    <section class="page active" id="page1">
+      <div class="card proposal-card" id="proposalCard">
+        <p class="eyebrow">A tiny question</p>
+        <div class="gif-frame">
+          <img class="love-gif" src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" alt="Cute love gif" onerror="this.hidden=true; this.parentElement.classList.add('gif-error')" />
+        </div>
+        <h1 id="typingText"></h1>
+        <p class="subtext" id="reactionText">Choose wisely. One button is much more cooperative than the other.</p>
+
+        <div class="no-progress" aria-label="No attempts">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <div class="btn-group">
+          <button id="yesBtn" type="button">Yes &#128150;</button>
+          <button id="noBtn" type="button">No &#128548;</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page2">
+      <div class="card time-card">
+        <p class="eyebrow">Step two</p>
+        <div class="page-icon">&#128197;</div>
+        <div class="romance-gif time-gif">
+          <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExMnhvZGdrOWx2eXhscXM5cHhxMWQ5eGRyMXliY2hvdzJydzk5eDZoZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/13hxeOYjoTWtK8/giphy.gif" alt="Romantic time gif" loading="lazy" decoding="async" onerror="this.hidden=true; this.parentElement.classList.add('gif-error')" />
+        </div>
+        <h1>Pick Our Moment</h1>
+        <p class="subtext">Choose a little pocket of time for us. I will keep it like a tiny promise.</p>
+
+        <div class="date-grid">
+          <div class="input-box">
+            <label for="dateInput">Choose date</label>
+            <input type="date" id="dateInput" />
+          </div>
+
+          <div class="input-box">
+            <label for="timeInput">Choose time</label>
+            <input type="time" id="timeInput" />
+          </div>
+        </div>
+
+        <button class="main-btn" type="button" onclick="goToFood()">Next &#8594;</button>
+      </div>
+    </section>
+
+    <section class="page" id="page3">
+      <div class="card food-picker-card">
+        <p class="eyebrow">Important decision</p>
+        <div class="page-icon">&#127869;</div>
+        <div class="romance-gif">
+          <img src="https://media.giphy.com/media/3o6Zt6ML6BklcajjsA/giphy.gif" alt="Cute food date gif" loading="lazy" decoding="async" onerror="this.hidden=true; this.parentElement.classList.add('gif-error')" />
+        </div>
+        <h1>What Shall We Share?</h1>
+        <p class="subtext">A cute date needs cute food. Pick what would make you smile the most.</p>
+
+        <div class="food-options">
+          <button class="food-card" type="button" onclick="chooseFood('Jollibee \u{1F357}', this)"><span class="food-icon">&#127831;</span><span>Jollibee</span></button>
+          <button class="food-card" type="button" onclick="chooseFood('Pizza \u{1F355}', this)"><span class="food-icon">&#127829;</span><span>Pizza</span></button>
+          <button class="food-card" type="button" onclick="chooseFood('Sushi \u{1F363}', this)"><span class="food-icon">&#127843;</span><span>Sushi</span></button>
+          <button class="food-card" type="button" onclick="chooseFood('Korean BBQ \u{1F969}', this)"><span class="food-icon">&#129385;</span><span>Korean BBQ</span></button>
+          <button class="food-card" type="button" onclick="chooseFood('Hotpot \u{1F372}', this)"><span class="food-icon">&#127858;</span><span>Hotpot</span></button>
+          <button class="food-card" type="button" onclick="chooseFood('Milk Tea \u{1F9CB}', this)"><span class="food-icon">&#129483;</span><span>Milk Tea</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page4">
+      <div class="card confirm-card">
+        <p class="eyebrow">Final check</p>
+        <div class="page-icon">&#128140;</div>
+        <div class="romance-gif">
+          <img src="https://media.giphy.com/media/26FLdmIp6wJr91JAI/giphy.gif" alt="Romantic confirm gif" loading="lazy" decoding="async" onerror="this.hidden=true; this.parentElement.classList.add('gif-error')" />
+        </div>
+        <h1>Our Little Plan</h1>
+        <p class="subtext">If this looks perfect, I will save it as the start of a sweet memory.</p>
+
+        <div class="summary-card">
+          <h3>Date</h3>
+          <p id="summaryDate"></p>
+        </div>
+
+        <div class="summary-card">
+          <h3>Time</h3>
+          <p id="summaryTime"></p>
+        </div>
+
+        <div class="summary-card">
+          <h3>Food</h3>
+          <p id="summaryFood"></p>
+        </div>
+
+        <button class="main-btn" type="button" onclick="confirmSave()">Confirm & Save</button>
+      </div>
+    </section>
+
+    <section class="page" id="successPage">
+      <div class="card celebration">
+        <div class="romance-gif success-gif">
+          <img src="https://media.giphy.com/media/5GoVLqeAOo6PK/giphy.gif" alt="Celebration gif" loading="lazy" decoding="async" onerror="this.hidden=true; this.parentElement.classList.add('gif-error')" />
+        </div>
+        <div class="success-badge">&#10003;</div>
+        <h1>Yayyyyy!</h1>
+        <p>Our date is saved. I am already smiling about it.</p>
+        <p>See you soon, my favorite plan.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
